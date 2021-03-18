@@ -1,3 +1,5 @@
+**NOTE**: Being able to proceed with migration depends on [#13960](https://github.com/Azure/azure-sdk-for-js/pull/13960), which is not yet merged. Once it is merged, package/service owners will be assigned issues to migrate their packages.
+
 This guide will show you how to migrate a package's samples from the older samples v1 system to the new samples v2 system. The process should be very straightforward for most packages. To clarify, the samples v1 system consists of:
 
 - a `build:samples` NPM script that runs `dev-tool samples prep`, followed by
