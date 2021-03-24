@@ -1,22 +1,27 @@
-**NOTE**: Being able to proceed with migration depends on [#13960](https://github.com/Azure/azure-sdk-for-js/pull/13960), which is not yet merged. Once it is merged, package/service owners will be assigned issues to migrate their packages.
+This guide will show you how to migrate a package's samples from the older samples v1 system to the new samples v2 system. Migrating to this system is part of the Azure SDK for JavaScript **Sample Quality Effort**, as the new system enables you to more easily develop and make changes to sample programs in your packages. The migration should be very straightforward for most packages.
 
-This guide will show you how to migrate a package's samples from the older samples v1 system to the new samples v2 system. The process should be very straightforward for most packages. To clarify, the samples v1 system consists of:
+### Samples v1
+
+To clarify, the samples v1 system consists of:
 
 - a `build:samples` NPM script that runs `dev-tool samples prep`, followed by
 - an `execute:samples` NPM script that runs `dev-tool samples run`
 
 In this old system, we only store sample programs in the public samples folder `/sdk/<service>/<package>/samples`, and the above two scripts exist to convert those "camera-ready" public samples into a format suitable for execution in the CI environment. We required package maintainers to manually update the meta-information files (such as `package.json`, `sample.env`, `tsconfig.json`, `README.md`).
 
-In the new system, sample sources are stored in `samples-dev` and annotated with a few simple directives. No manual management of meta-information files is required, because we generate all of these files from templates.
+### Samples v2
+
+In the new system, sample sources are stored in `samples-dev` as simple TypeScript sources and annotated with a few simple directives. When working on samples in development, you will work out of this new folder instead of the `samples` folder, which is reserved for published sample copies. No manual management of meta-information files or JavaScript equivalents is required, because we generate all of these files from the TypeScript sources using templates.
 
 ## Migrating an Existing Package
 
 Follow these steps. If you encounter _any_ issues with the following guide, please reach out to Will Temple (alias: witemple, @witemple-msft).
 
-1. Install `dev-tool`. Navigate to `/common/tools/dev-tool`, and install the command globally:
+1. Install `dev-tool`. Navigate to `/common/tools/dev-tool` within the azure-sdk-for-js repo, and install the command globally:
 
 ```bash
-azure-sdk-for-js $ cd common/tools/dev-tool; npm install -g
+$ cd common/tools/dev-tool
+$ npm install -g
 ```
 
 You will rarely have to do this again, as dev-tool bootstraps itself from the code in the repository, so it is always running from source.
@@ -45,7 +50,7 @@ $ cp samples/typescript/src/* samples-dev/
 
 These settings configure TypeScript to include your sources, tests, and sample programs during compilation (no more special compilation passes just for samples), and it configures the compiler to be able to resolve your package's types from within its own code, so that `import {...} from "@azure/template";` will typecheck correctly _within_ `@azure/template` itself (this does not change the runtime behavior of the program in any way).
 
-4. Edit your package.json `"scripts"` entry and modify the samples scripts. Disable the `"build:samples"` script by replacing it with `echo Obsolete.` (we'll remove all of these and the CI steps that run them once the migration is complete). In addition, we'll change the `"execute:samples"` script to run the samples directly from `samples-dev`.
+4. Edit your package.json file's `"scripts"` entry and modify the samples scripts. Disable the `"build:samples"` script by replacing it with `echo Obsolete.` (we'll remove all of these and the CI steps that run them once the migration is complete). In addition, we'll change the `"execute:samples"` script to run the samples directly from `samples-dev`.
 
 ```javascript
 {
@@ -59,7 +64,21 @@ These settings configure TypeScript to include your sources, tests, and sample p
 }
 ```
 
-5. Double-check that you have a good `sample.env` file in your package. Every Azure SDK for JavaScript package should have a file at its root (next to its package.json) called `sample.env` that lists and documents the environment variables that are used in the code. Check to make sure that this file exists **and that it makes sense to include this file in the sample bundle**. This file is copied directly into the sample bundles, so if you have extra environment variables that are only used for testing, but not in the sample programs, it may make sense to split those off into a separate `test.env` file.
+We also need to add the new `samples-dev` folder to the `format` commands, so that the sample sources will be formatted and checked for formatting when we execute `rush format` (note the addition of **`\"samples-dev/**/*.ts\"`** to both commands):
+
+```javascript
+{
+  ...,
+  "scripts": {
+    ...,
+    "check-format": "prettier --list-different --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \"src/**/*.ts\" \"test/**/*.ts\" \"samples-dev/**/*.ts\" \"*.{js,json}\"",
+    "format": "prettier --write --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \"src/**/*.ts\" \"test/**/*.ts\" \"samples-dev/**/*.ts\" \"*.{js,json}\"",
+    ...
+  }
+}
+```
+
+5. Double-check that you have a good `sample.env` file in your package. Every Azure SDK for JavaScript package should have a file at its root (next to its package.json) called `sample.env` that lists and documents the environment variables that are used in the code. Check to make sure that this file exists **and that it makes sense to include this file in the sample bundle, as it will be given to customers**. This file is copied directly into the sample bundles, so if you have extra environment variables that are only used for testing, but not in the sample programs, it may make sense to split those off into a separate `test.env` file.
 
 The `sample.env` file for the template project looks like this:
 
@@ -87,12 +106,22 @@ APPCONFIG_TEST_SETTING_KEY="<key>"
     // Take these from the YAML frontmatter at the top of the existing sample READMEs
     // for your package, from the `products` array.
     //
-    // It is _very_ important that these product slugs are correct.
+    // It is _very_ important that these product slugs are correct. Please check the
+    // documentation from docs.microsoft.com to ensure that they are.
     "productSlugs": [
       "azure",
       "azure-cognitive-services",
       "azure-text-analytics"
     ],
+    // These are the Azure resource instances that are required for a developer to run
+    // the sample programs. We express these as a map from resource name to a link that
+    // describes how to create the resource. The resource name is not necessarily the
+    // same as the product name. For example, Azure Text Analytics uses an "Azure
+    // Cognitive Services account". The resource name should be a noun (in other words,
+    // it should fit into the sentence "create a(n) ${resourceName}".
+    "requiredResources": {
+      "Azure Cognitive Services account": "https://docs.microsoft.com/azure/cognitive-services/cognitive-services-apis-create-account"
+    }
   },
   ...
 }
