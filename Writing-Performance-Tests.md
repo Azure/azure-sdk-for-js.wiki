@@ -66,19 +66,18 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
     In the end, your tsconfig may look something like below.
 
     ```
-        {
-          "extends": "../../../../tsconfig.package",
-          "compilerOptions": {
-            "module": "CommonJS",
-            "target": "ES2015",
-            "declarationDir": "./typings/latest",
-            "lib": ["ES6", "ESNext.AsyncIterable"],
-            "noEmit": true
-          },
-          "compileOnSave": true,
-          "exclude": ["node_modules"],
-          "include": ["./test/**/*.ts"]
-        }
+         {
+           "extends": "../../../../tsconfig.package",
+           "compilerOptions": {
+             "module": "CommonJS",
+             "declarationDir": "./typings/latest",
+             "lib": ["ES6", "ESNext.AsyncIterable"],
+             "noEmit": true
+           },
+           "compileOnSave": true,
+           "include": ["./test/**/*.ts"]
+         }
+
     ```
 
 ### [For perf-testing track 1 version of the same package](#For-perf-testing-track-1-version-of-the-same-package)
