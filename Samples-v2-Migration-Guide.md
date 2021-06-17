@@ -198,6 +198,7 @@ There are other non-required JSDoc settings that can be used to control how the 
 - `@azsdk-weight <number>`: Specifies the "weight" of the sample file relative to the others. Samples with a higher weight will appear first within the source file table in the README, and the first sample by weight is used in the examples. If this setting is omitted, a default weight of zero is assumed.
 - `@azsdk-ignore <boolean>`: If true, specifies that the sample should be excluded from the output. It will not appear in either the TypeScript sample package output or in the JavaScript sample package. This can be useful for prototyping samples before releasing them.
 - `@azsdk-skip-javascript <boolean>`: If true, specifies that no JavaScript counterpart should be generated for the sample. It will still be published in the TypeScript sample package, but will be omitted from the JavaScript samples. This is useful for samples that only exist to demonstrate interactions with TypeScript.
+- `@azsdk-util <boolean`: If true, indicates that the file is a utility file and will exclude it from the README.md tables. It will still appear in the output folder, but will not be listed in the README.
 
 8. Try it out. At this point, you should be done, and what remains is to make sure that your program is building and that the sample generation works correctly. Delete the old sample directory first:
 
