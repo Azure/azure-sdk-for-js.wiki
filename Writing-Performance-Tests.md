@@ -256,5 +256,5 @@ Example: Currently `@azure/<service-sdk>` is at 12.4.0 on master and you want to
   - `"@azure/<service-sdk>": [..., "12.2.0"]`
 - `rush update` (generates a new pnpm-lock file)
 - Navigate to `sdk\storage\perf-tests\<service-sdk>`
-- `rush build -t perf-test-<service-sdk>`
+- `rush build -t perf-<service-sdk>`
 - Run the tests as suggested before, example `npm run perf-test:node -- TestClassName --warmup 2 --duration 7 --iterations 2 --parallel 50`
