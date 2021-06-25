@@ -35,7 +35,7 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
     ```
 
 3.  Tests will live under `sdk/<service>/perf-tests/<service-sdk>/test`
-4.  Add a `package.json` such as [example-perf-package.json](https://github.com/Azure/azure-sdk-for-js/blob/fe9b1e5a50946f53b6491d7f67b2420d8ee1b229/sdk/storage/perf-tests/storage-file-datalake/package.json) at `sdk/<service>/perf-tests/<service-sdk>` folder.
+4.  Add a `package.json` such as [example-perf-package.json](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/storage/perf-tests/storage-file-datalake/package.json) at `sdk/<service>/perf-tests/<service-sdk>` folder.
 
     Make sure to import your `<service-sdk>` and the `test-utils-perfstress` project.
 
