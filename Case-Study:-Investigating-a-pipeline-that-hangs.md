@@ -23,7 +23,7 @@ The issue is time sensitive as it was blocking several PRs.
   - Running just the identity tests suite fails (Though succeeds at about 10% of the time).
   - At this point, we know that one/subset of the tests is/are causing the problem.
   - We marched a binary search and isolated the problem to be consistently appearing when we ran a couple of tests in unison.
-    ![image](https://user-images.githubusercontent.com/10452642/126432898-c4fde712-3c76-4ead-b5f3-3e82aafaa995.png)
+    ![image](https://user-images.githubusercontent.com/10452642/126440128-4a252217-ba34-4485-9a2e-0c73b96c659f.png)
     - And interestingly, both the tests succeed independently.
     - And the issue doesn't repro if we enable logger verbose.
 - Now that we have the problem isolated at least, the next steps are to locate the problem.
