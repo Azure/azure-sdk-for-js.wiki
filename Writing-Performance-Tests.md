@@ -1,19 +1,22 @@
+# Writing Performance Tests
+
 ## [Index](#index)
 
-- [Setting up the project](#Setting-up-the-project)
-  - [Track 2](#Setting-up-the-project)
-  - [Track 1](#For-perf-testing-track-1-version-of-the-same-package)
+- [Setting up the project](#setting-up-the-project)
+  - [Track 2](#setting-up-the-project)
+  - [Track 1](#for-perf-testing-track-1-version-of-the-same-package)
 - [Writing perf tests](#writing-perf-tests)
-  - [Entry Point](#Entry-point)
-  - [Base Class](#Base-Class)
-  - [Test File](#Test-file)
+  - [Entry Point](#entry-point)
+  - [Base Class](#base-class)
+  - [Test File](#test-file)
   - [Custom Options](#custom-options)
 - [Executing the perf tests](#executing-the-perf-tests)
-  - [Command to run](#Command-to-run)
-  - [Adding Readme/Instructions](#Adding-Readme/Instructions)
-  - [Testing an older track 2 version](#Testing-an-older-track-2-version)
+  - [Command to run](#command-to-run)
+  - [Adding Readme/Instructions](#adding-readme/instructions)
+  - [Testing an older track 2 version](#testing-an-older-track-2-version)
+- [Using Proxy Tool](#using-proxy-tool)
 
-## [Setting up the project](#Setting-up-the-project)
+## [Setting up the project](#setting-up-the-project)
 
 To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the steps below.
 
@@ -52,6 +55,7 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
 
     ```json
      "name": "@azure-tests/perf-<service-sdk>",
+     "sdk-type": "perf-test",
      "private": true,
     ```
 
@@ -77,10 +81,9 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
            "compileOnSave": true,
            "include": ["./test/**/*.ts"]
          }
-
     ```
 
-### [For perf-testing track 1 version of the same package](#For-perf-testing-track-1-version-of-the-same-package)
+### [For perf-testing track 1 version of the same package](#for-perf-testing-track-1-version-of-the-same-package)
 
 (_Skip this section if your service does not have or does not care about a track-1 version._)
 
@@ -103,10 +106,11 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
 
    ```json
     "name": "@azure-tests/perf-<service-sdk>-track-1",
+    "sdk-type": "perf-test"
     "private": true,
    ```
 
-   _Note: Track-1 packages will not be managed by `rush`, instead `npm` will be used to manage/run the track-1 tests, you can copy the readme such as the [storage-blob-perf-tests-track-1-readme](https://github.com/Azure/azure-sdk-for-js/blob/master/sdk/storage/perf-tests/storage-blob-track-1/README.md) for instructions._
+   _Note: Track-1 packages will not be managed by `rush`, instead `npm` will be used to manage/run the track-1 tests, you can copy the readme such as the [storage-blob-perf-tests-track-1-readme](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/storage/perf-tests/storage-blob-track-1/README.md) for instructions._
 
    Make sure to add the "setup" step in package.json.
 
@@ -122,7 +126,7 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
 
 ## [Writing perf tests](#writing-perf-tests)
 
-### [Entry Point](#Entry-point)
+### [Entry Point](#entry-point)
 
 Add an `index.spec.ts` at `sdk/<service>/perf-tests/<service-sdk>/test/`.
 
@@ -142,7 +146,7 @@ const perfStressProgram = new PerfStressProgram(selectPerfStressTest([`ServiceNa
 perfStressProgram.run();
 ```
 
-### [Base Class](#Base-Class)
+### [Base Class](#base-class)
 
 Base class would have all the common code that would be repeated for each of the tests - common code such as creating the client, creating a base resource, etc.
 
@@ -172,7 +176,7 @@ export abstract class `ServiceName`Test<TOptions = {}> extends PerfStressTest<TO
 }
 ```
 
-### [Test File](#Test-file)
+### [Test File](#test-file)
 
 Following code shows how the individual perf test files would look like.
 
@@ -237,17 +241,17 @@ export class `ServiceNameAPIName`Test extends ServiceNameTest<`ServiceNameAPINam
 
 ## [Executing the perf tests](#executing-the-perf-tests)
 
-### [Command to run](#Command-to-run)
+### [Command to run](#command-to-run)
 
 To run a particular test, use `npm run perf-test:node` - takes the test class name as the argument along with the command line arguments you may provide.
 
 - Run `npm run perf-test:node -- TestClassName --warmup 2 --duration 7 --iterations 2 --parallel 50`
 
-### [Adding Readme/Instructions](#Adding-Readme/Instructions)
+### [Adding Readme/Instructions](#adding-readme/instructions)
 
 Refer to [storage-blob-perf-tests-readme](https://github.com/Azure/azure-sdk-for-js/blob/fe9b1e5a50946f53b6491d7f67b2420d8ee1b229/sdk/storage/perf-tests/storage-blob/README.md) and [storage-blob-perf-tests-readme-track-1](https://github.com/Azure/azure-sdk-for-js/blob/fe9b1e5a50946f53b6491d7f67b2420d8ee1b229/sdk/storage/perf-tests/storage-blob-track-1/README.md) and have similar set of instructions for your perf project.
 
-### [Testing an older track 2 version](#Testing-an-older-track-2-version)
+### [Testing an older track 2 version](#testing-an-older-track-2-version)
 
 Example: Currently `@azure/<service-sdk>` is at 12.4.0 on master and you want to test version 12.2.0
 
@@ -258,3 +262,47 @@ Example: Currently `@azure/<service-sdk>` is at 12.4.0 on master and you want to
 - Navigate to `sdk\storage\perf-tests\<service-sdk>`
 - `rush build -t perf-<service-sdk>`
 - Run the tests as suggested before, example `npm run perf-test:node -- TestClassName --warmup 2 --duration 7 --iterations 2 --parallel 50`
+
+## [Using Proxy Tool](#using-proxy-tool)
+
+### Using the testProxy option
+
+To be able to leverage the powers of playing back the requests using the test proxy, add the following to your code.
+
+      ```ts
+      /// Core V1 SDKs - For services depending on core-http
+      /// Call this.configureClientOptionsCoreV1 method on your client options
+      this.blobServiceClient = BlobServiceClient.fromConnectionString(connectionString, this.configureClientOptionsCoreV1({}));
+
+      /// Core V2 SDKs - For services depending on core-rest-pipeline
+      /// this.configureClient call to modify your client
+      this.client = this.configureClient(TableClient.fromConnectionString(connectionString, tableName));
+
+      // Not all core-v1 SDKs allow passing httpClient option.
+      // Not all core-v2 SDKs allow adding policies via pipeline option.
+      // Please reach out if your service doesn't support.
+      ```
+
+### Running the proxy server
+
+Run this command
+
+- `docker run -p 5000:5000 azsdkengsys.azurecr.io/engsys/ubuntu_testproxy_server:latest`
+
+Reference: https://github.com/Azure/azure-sdk-tools/tree/main/tools/test-proxy/Azure.Sdk.Tools.TestProxy#via-docker-image
+
+To use the proxy-tool in your test pass this option in cli `--test-proxy http://localhost:5000`(Make sure the port is same as what you have used to run the `docker run` command).
+
+Sample command(using storage-blob perf tests as example (Core-v1)!)
+
+> npm run perf-test:node -- StorageBlobDownloadTest --warmup 2 --duration 7 --iterations 2 --test-proxy http://localhost:5000
+
+> npm run perf-test:node -- StorageBlobDownloadTest --warmup 2 --duration 7 --iterations 2 --parallel 2 --test-proxy http://localhost:5000
+
+Sample command(using data-tables perf tests as example (Core-v2)!)
+
+> npm run perf-test:node -- ListComplexEntitiesTest --duration 7 --iterations 2 --parallel 2 --test-proxy http://localhost:5000
+
+> npm run perf-test:node -- ListComplexEntitiesTest --duration 7 --iterations 2 --parallel 2
+
+**Using proxy-tool** part is still under construction. Please reach out to the owners/team if you face issues.
