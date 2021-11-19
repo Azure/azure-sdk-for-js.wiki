@@ -2,6 +2,7 @@
 
 ## [Index](#index)
 
+- [Template perf test project](#template-perf-test-project)
 - [Setting up the project](#setting-up-the-project)
   - [Track 2](#setting-up-the-project)
   - [Track 1](#for-perf-testing-track-1-version-of-the-same-package)
@@ -15,6 +16,10 @@
   - [Adding Readme/Instructions](#adding-readme/instructions)
   - [Testing an older track 2 version](#testing-an-older-track-2-version)
 - [Using Proxy Tool](#using-proxy-tool)
+
+## [Template perf test project](#template-perf-test-project)
+
+A [template project](https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/template/perf-tests/template) is available under the `sdk/template/perf-tests` directory, which demonstrates how perf test projects should be structured. It includes a basic perf test against the `@azure/template` package.
 
 ## [Setting up the project](#setting-up-the-project)
 
