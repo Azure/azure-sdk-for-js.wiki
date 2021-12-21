@@ -26,7 +26,7 @@ $ npm install -g
 
 You will rarely have to do this again, as dev-tool bootstraps itself from the code in the repository, so it is always running from source.
 
-2. Go to your package directory and copy the TypeScript sources to a new folder called `samples-dev`.
+1. Go to your package directory and copy the TypeScript sources to a new folder called `samples-dev`.
 
 ```bash
 $ cd sdk/<service>/<package>
@@ -34,7 +34,7 @@ $ mkdir samples-dev
 $ cp samples/typescript/src/* samples-dev/
 ```
 
-3. Open the tsconfig.json for your package, and add the following settings. Replace any `include` and `exclude` configurations (unless you are _absolutely_ sure you need to change these settings) with only the following `"include"`, and add the `"paths"` configuration to the compiler options as shown below (replacing `<package name>` with the name of your package, e.g. `@azure/template`):
+2. Open the tsconfig.json for your package, and add the following settings. Replace any `include` and `exclude` configurations (unless you are _absolutely_ sure you need to change these settings) with only the following `"include"`, and add the `"paths"` configuration to the compiler options as shown below (replacing `<package name>` with the name of your package, e.g. `@azure/template`):
 
 ```javascript
 {
@@ -50,7 +50,7 @@ $ cp samples/typescript/src/* samples-dev/
 
 These settings configure TypeScript to include your sources, tests, and sample programs during compilation (no more special compilation passes just for samples), and it configures the compiler to be able to resolve your package's types from within its own code, so that `import {...} from "@azure/template";` will typecheck correctly _within_ `@azure/template` itself (this does not change the runtime behavior of the program in any way).
 
-4. Edit your package.json file's `"scripts"` entry and modify the samples scripts. Disable the `"build:samples"` script by replacing it with `echo Obsolete.` (we'll remove all of these and the CI steps that run them once the migration is complete). In addition, we'll change the `"execute:samples"` script to run the samples directly from `samples-dev`.
+3. Edit your package.json file's `"scripts"` entry and modify the samples scripts. Disable the `"build:samples"` script by replacing it with `echo Obsolete.` (we'll remove all of these and the CI steps that run them once the migration is complete). In addition, we'll change the `"execute:samples"` script to run the samples directly from `samples-dev`.
 
 ```javascript
 {
@@ -78,7 +78,7 @@ We also need to add the new `samples-dev` folder to the `format` commands, so th
 }
 ```
 
-5. Double-check that you have a good `sample.env` file in your package. Every Azure SDK for JavaScript package should have a file at its root (next to its package.json) called `sample.env` that lists and documents the environment variables that are used in the code. Check to make sure that this file exists **and that it makes sense to include this file in the sample bundle, as it will be given to customers**. This file is copied directly into the sample bundles, so if you have extra environment variables that are only used for testing, but not in the sample programs, it may make sense to split those off into a separate `test.env` file.
+4. Double-check that you have a good `sample.env` file in your package. Every Azure SDK for JavaScript package should have a file at its root (next to its package.json) called `sample.env` that lists and documents the environment variables that are used in the code. Check to make sure that this file exists **and that it makes sense to include this file in the sample bundle, as it will be given to customers**. This file is copied directly into the sample bundles, so if you have extra environment variables that are only used for testing, but not in the sample programs, it may make sense to split those off into a separate `test.env` file.
 
 The `sample.env` file for the template project looks like this:
 
@@ -91,7 +91,7 @@ APPCONFIG_ENDPOINT="https://<resource name>.azconfig.io",
 APPCONFIG_TEST_SETTING_KEY="<key>"
 ```
 
-6. Update the sample configuration in the package.json file. There is a metadata field in the package.json of every Azure SDK for JavaScript package's configuration called `//sampleConfiguration`. Samples v2 introduces several new fields to this configuration that control how your sample bundles will be generated. Fill in the following fields with the appropriate values:
+5. Update the sample configuration in the package.json file. There is a metadata field in the package.json of every Azure SDK for JavaScript package's configuration called `//sampleConfiguration`. Samples v2 introduces several new fields to this configuration that control how your sample bundles will be generated. Fill in the following fields with the appropriate values:
 
 ```javascript
 {
@@ -159,7 +159,7 @@ There are also some _optional_ settings that may be useful for your specific sit
 }
 ```
 
-7. We need to make a couple of changes to your sample sources. In samples-dev ensure that each sample has a JSDoc comment at the top that includes a `summary` tag. For example, the template package's sample looks like this:
+6. We need to make a couple of changes to your sample sources. In samples-dev ensure that each sample has a JSDoc comment at the top that includes a `summary` tag. For example, the template package's sample looks like this:
 
 ```javascript
 // Copyright (c) Microsoft Corporation.
@@ -200,19 +200,15 @@ There are other non-required JSDoc settings that can be used to control how the 
 - `@azsdk-skip-javascript <boolean>`: If true, specifies that no JavaScript counterpart should be generated for the sample. It will still be published in the TypeScript sample package, but will be omitted from the JavaScript samples. This is useful for samples that only exist to demonstrate interactions with TypeScript.
 - `@azsdk-util <boolean>`: If true, indicates that the file is a utility file and will exclude it from the README.md tables. It will still appear in the output folder, but will not be listed in the README.
 
-8. Try it out. At this point, you should be done, and what remains is to make sure that your program is building and that the sample generation works correctly. Delete the old sample directory first:
+7. Try it out. At this point, you should be done, and what remains is to make sure that your program is building and that the sample generation works correctly. Delete the old sample directory first:
 
 ```bash
 $ rm -rf samples
 $ rushx build
-$ dev-tool samples publish
+$ npx dev-tool samples publish
 ```
 
-If at any time you need to regenerate the samples, you can instruct `dev-tool` to overwrite the existing samples directory and run generation again, using:
-
-```bash
-$ dev-tool samples publish --force
-```
+**Note**: `dev-tool` will never overwrite a directory that has unstaged git changes. You must commit or stash your changes _before_ running dev-tool.
 
 If everything worked well, then take a look at the generated sample bundles (in `samples/v${majorVersion}`) and make sure they look good. If you ran into any issues, please make sure again to reach out for assistance.
 
