@@ -1,4 +1,5 @@
-# Update
+# Update dependencies for packages managed by `rush`
+
 There are 3 "levels" of the `rush update` command, which is used to update the `pnpm-lock.yaml` file:
 
 1. `rush update`: Only makes the minimum updates needed to satisfy the `package.json` files.
@@ -24,3 +25,26 @@ A "stricter" alternative would be:
 2. Our pipelines will also run `rush update --recheck`, and fail if any changes were detected (meaning the PR was missing the changes).
 
 The upside to the stricter version is that `pnpm-lock.yaml` changes should always be in the same PR as the code changes.  The downside is `pnpm-lock.yaml` will be updated more often, and developers may need to re-submit more PRs with fixes.
+
+# Upgrade to a newer version of `rush`
+
+Here are the steps to upgrade to `rush` to a newer version
+
+1. latest rush version available here [rush latest](https://www.npmjs.com/package/@microsoft/rush?activeTab=versions). Verify the change log for this latest version to see if there are any changes that can impact our build.  Change log is available here [rush change log](https://github.com/microsoft/rushstack/blob/master/apps/rush/CHANGELOG.md)
+2. commits from upstream main branch of azure-sdk-for-js repo and create a branch to make rush changes.
+3. [rush.json](https://github.com/Azure/azure-sdk-for-js/blob/main/rush.json) in root directory of azure-sdk-for-js repository to update rush version to latest required version. Here is the link to rush version property [rushVersion](https://github.com/Azure/azure-sdk-for-js/blob/d1af7063e55addf071fcce39e58674ef0bfd8909/rush.json#L17)
+4. Run `rush update`
+5. Run `rush build`
+6. If build is successful for entire repo then
+
+   a. Run recorded test for packages in few services
+
+   b. Few options we usually pick - core, storage, event-hub, form-recognizer, identity, test-tools, one track2 management package
+  
+7. Create a PR for this change in rush.json if all tests are successful
+8. Trigger one integration(live test) for at least one package against this change in addition to regular pipeline runs.
+
+## Additional steps:
+
+1. Check if any major change is done by rush in how they evaluate package dependency. For e.g. how `--to` or `--from` is evaluated. This information is available [here](https://rushjs.io/pages/developer/selecting_subsets/).
+2. Also check for any new options supported by rush that may improve build time. These changes should only be done after discussing with JS team.
