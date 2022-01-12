@@ -1,4 +1,4 @@
-# Update dependencies for packages managed by `rush`
+# `rush update`
 
 There are 3 "levels" of the `rush update` command, which is used to update the `pnpm-lock.yaml` file:
 
