@@ -30,7 +30,7 @@ The upside to the stricter version is that `pnpm-lock.yaml` changes should alway
 
 Here are the steps to upgrade to `rush` to a newer version
 
-1. latest rush version available here [rush latest](https://www.npmjs.com/package/@microsoft/rush?activeTab=versions). Verify the change log for this latest version to see if there are any changes that can impact our build.  Change log is available here [rush change log](https://github.com/microsoft/rushstack/blob/master/apps/rush/CHANGELOG.md)
+1. latest rush version available here [rush latest](https://www.npmjs.com/package/@microsoft/rush?activeTab=versions). Verify the change log for this latest version to see if there are any changes that can impact our build. For e.g. Check for any changes related to how dependent packages are identified when --to or --from is passed to rush command.  Change log is available here [rush change log](https://github.com/microsoft/rushstack/blob/master/apps/rush/CHANGELOG.md)
 2. commits from upstream main branch of azure-sdk-for-js repo and create a branch to make rush changes.
 3. [rush.json](https://github.com/Azure/azure-sdk-for-js/blob/main/rush.json) in root directory of azure-sdk-for-js repository to update rush version to latest required version. Here is the link to rush version property [rushVersion](https://github.com/Azure/azure-sdk-for-js/blob/d1af7063e55addf071fcce39e58674ef0bfd8909/rush.json#L17)
 4. Run `rush update`
@@ -48,3 +48,13 @@ Here are the steps to upgrade to `rush` to a newer version
 
 1. Check if any major change is done by rush in how they evaluate package dependency. For e.g. how `--to` or `--from` is evaluated. This information is available [here](https://rushjs.io/pages/developer/selecting_subsets/).
 2. Also check for any new options supported by rush that may improve build time. These changes should only be done after discussing with JS team.
+3. As part of testing rush upgrade, following steps must be done to ensure new version is not impacting CI for azure-sdk-for-js.
+
+   a. Identify a few services to compare previous build time with older rush version. for e.g. core, identity etc.
+
+   b. Verify build time and number of packages rush identified as part of build job for previous rush version on a particular platform (for e.g., Ubuntu).
+
+   c. Ensure that new rush version build exact same set of packages as part of build job and build time is not significantly changed on same platform.
+   
+   
+ 
