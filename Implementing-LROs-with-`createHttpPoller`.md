@@ -2,7 +2,7 @@
 Implementing LROs is a daunting task because of the complexity of managing transitions between states and in the same time taking care of behavioral details such as dynamic polling spacing and aborting. To make it easier for client authors to implement LROs, `@azure/core-lro` exports a function named `createHttpPoller` that abstracts away all LRO-specific implementation details.
 
 ## Overview
-`createHttpPoller` that constructs a poller from a few pieces, mainly, a way to initialize the operation, a way to poll it, a way to convert the last polling response into a result object, and a way to update the poller state from a polling response. The first two pieces are captured by the first parameter of the function which is of type `LongRunningOperation`:
+`createHttpPoller` constructs a poller from a few pieces, mainly, a way to initialize the operation, a way to poll it, a way to convert the last polling response into a result object, and a way to update the poller state from a polling response. The first two pieces are captured by the first parameter of the function which is of type `LongRunningOperation`:
 ```ts
 export interface LongRunningOperation<T = unknown> {
   requestPath?: string;
@@ -14,7 +14,7 @@ export interface LongRunningOperation<T = unknown> {
 
 More specifically, those two pieces are the values of `sendInitialRequest` and `sendPollRequest` respectively. Note that `requestPath` and `requestMethod` are optional properties that are needed by `PUT` LROs only, in which case, `requestPath` is the URL path of the resource, and `requestMethod` is `"PUT"`.
 
-For the last two pieces are options in the options bag which is defined as follows:
+Moreover, the last two pieces are options in the options bag which is defined as follows:
 ```ts
 export interface CreateHttpPollerOptions<TResult, TState> {
   processResult?: (result: unknown, state: TState) => TResult;
