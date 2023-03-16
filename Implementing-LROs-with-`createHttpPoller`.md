@@ -2,7 +2,13 @@
 Implementing LROs is a daunting task because of the complexity of managing transitions between states and in the same time taking care of behavioral details such as dynamic polling spacing and aborting. To make it easier for client authors to implement LROs, `@azure/core-lro` exports a function named `createHttpPoller` that abstracts away all LRO-specific implementation details.
 
 ## Overview
-`createHttpPoller` constructs a poller from a few pieces, mainly, a way to initialize the operation, a way to poll it, a way to convert the last polling response into a result object, and a way to update the poller state from a polling response. The first two pieces are captured by the first parameter of the function which is of type `LongRunningOperation`:
+`createHttpPoller` constructs a poller from a few pieces, mainly, 
+- a way to initialize the operation, 
+- a way to poll it, 
+- a way to convert the last polling response into a result object, and 
+- a way to update the poller state from a polling response. 
+
+The first two pieces are captured by the first parameter of the function which is of type `LongRunningOperation`:
 ```ts
 export interface LongRunningOperation<T = unknown> {
   requestPath?: string;
