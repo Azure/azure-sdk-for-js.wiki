@@ -75,17 +75,18 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
     In the end, your tsconfig may look something like below.
 
     ```
-         {
-           "extends": "../../../../tsconfig.package",
-           "compilerOptions": {
-             "module": "CommonJS",
-             "declarationDir": "./typings/latest",
-             "lib": ["ES6", "ESNext.AsyncIterable"],
-             "noEmit": true
-           },
-           "compileOnSave": true,
-           "include": ["./test/**/*.ts"]
-         }
+     {
+       "extends": "../../../../tsconfig.package",
+       "compilerOptions": {
+         "module": "CommonJS",
+         "declarationDir": "./typings/latest",
+         "lib": ["ES6", "ESNext.AsyncIterable"],
+         "noEmit": true
+       },
+       "compileOnSave": true,
+       "include": ["./test/**/*.ts"]
+     }
+
     ```
 
 ### [For perf-testing track 1 version of the same package](#for-perf-testing-track-1-version-of-the-same-package)
@@ -206,7 +207,7 @@ export class `ServiceNameAPIName`Test extends ServiceNameTest {
     // Add any additional setup
   }
 
-  async runAsync(): Promise<void> {
+  async run(): Promise<void> {
     // call the method on `serviceNameClient` that you're interested in testing
   }
 }
@@ -236,7 +237,7 @@ export class `ServiceNameAPIName`Test extends ServiceNameTest<`ServiceNameAPINam
     }
   };
 
-  async runAsync(): Promise<void> {
+  async run(): Promise<void> {
     // You can leverage the parsedOptions in the setup or globalSetup or runAsync methods as shown below.
     // this.parsedOptions.duration.value!
     // this.parsedOptions.newOption.value!
