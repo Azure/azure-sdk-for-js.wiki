@@ -74,7 +74,7 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
 
     In the end, your tsconfig may look something like below.
 
-    ```
+```json
 {
   "extends": "../../../../tsconfig.package",
   "compilerOptions": {
@@ -87,8 +87,7 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
   "exclude": ["node_modules"],
   "include": ["./test/**/*.ts"]
 }
-
-    ```
+```
 
 ### [For perf-testing track 1 version of the same package](#for-perf-testing-track-1-version-of-the-same-package)
 
