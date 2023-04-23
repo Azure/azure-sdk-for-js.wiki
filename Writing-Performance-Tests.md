@@ -81,7 +81,6 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
     "module": "commonjs",
     "declarationDir": "./types/latest",
     "outDir": "./dist-esm",
-    "lib": ["dom", "es5", "es6", "es7", "esnext"]
   },
   "compileOnSave": true,
   "exclude": ["node_modules"],
