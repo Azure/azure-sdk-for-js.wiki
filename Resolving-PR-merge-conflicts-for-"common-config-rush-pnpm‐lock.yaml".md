@@ -6,7 +6,7 @@ Here's the recommended process to resolve merge conflicts of `common/config/rush
 3. Use your favorite IDE, editor, or Git Client to resolve conflicts for files other than `common/config/rush/pnpm-lock.yaml`
 4. `git checkout upstream/main -- common/config/rush/pnpm-lock.yaml` under the project root
 5. `rush update`
-6. `git add /common/config/rush/pnpm-lock.yaml`
+6. `git add common/config/rush/pnpm-lock.yaml`
 7. Commit the merge
 8. Push the commit to your fork, for example, `git push origin`
 
