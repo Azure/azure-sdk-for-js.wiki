@@ -44,7 +44,6 @@ Expects that you have [powershell] installed.
 | `dev-tool run test:vitest --test-proxy-debug`                   |  Provides helpful test-proxy debug logs that include sanitization modifications for both the central sanitizers and the user-specified ones.                                                                                                                                                                                                                                                             |
 
 ### Run a single test instead of the whole test suite
-#### Method 1 
 1. Update the vitest.config.ts as follows to include the test file you're interested in.
 ```ts
 export default mergeConfig(
