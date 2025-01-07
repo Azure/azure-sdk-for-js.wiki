@@ -43,4 +43,29 @@ Expects that you have [powershell] installed.
 | :----------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `dev-tool run test:vitest --test-proxy-debug`                   |  Provides helpful test-proxy debug logs that include sanitization modifications for both the central sanitizers and the user-specified ones.                                                                                                                                                                                                                                                             |
 
+### Run a single test instead of the whole test suite
+#### Method 1 
+1. Update the vitest.config.ts as follows to include the test file you're interested in.
+```ts
+export default mergeConfig(
+  {
+    ...viteConfig,
+    test: {
+      include: ["test/public/node/analysis.spec.ts"],
+    },
+  },
+  defineConfig({
+    test: {
+      testTimeout: 1200000,
+      hookTimeout: 1200000,
+    },
+  }),
+);
+```
+2. Set `.only` on the test you're interested in
+```ts
+   it.only("test title...")
+```
+Run the test command such as `rushx unit-test:node` to run the test
+
 [powershell]: https://github.com/PowerShell/PowerShell
