@@ -1,4 +1,4 @@
-## Useful Commands while Testing your packages
+# Useful Commands while Testing your packages
 
 If you're not familiar with the recorder refer to [recorder-readme](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/test-utils/recorder/README.md).
 
@@ -6,7 +6,7 @@ If you're looking to migrate your existing package from recorder v1 to v3, refer
 
 If you're looking to be onboarded to the asset-sync workflow to push out the test recordings to `Azure/azure-sdk-assets` repository, refer to [asset-sync-migration](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/test-utils/recorder/ASSET_SYNC_MIGRATION.md).
 
-### `rush` Commands
+## `rush` Commands
 
 | script name       | What does it do?                                                                                                |
 | :---------------- | :-------------------------------------------------------------------------------------------------------------- |
@@ -14,7 +14,7 @@ If you're looking to be onboarded to the asset-sync workflow to push out the tes
 | `rush build -t .` | Expected to be run from inside your package(`sdk/service-name/package-name`). Builds the whole dependency tree. |
 |                   |                                                                                                                 |
 
-### `rushx` Commands - to run the tests
+## `rushx` Commands - to run the tests
 
 | script name                      | command(usually)                                                                                                 |
 | :------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
@@ -24,7 +24,7 @@ If you're looking to be onboarded to the asset-sync workflow to push out the tes
 | `rushx integration-test:node`    | `dev-tool run test:node-js-input -- --timeout 5000000 'dist-esm/test/**/*.spec.js'`                              |
 |                                  |                                                                                                                  |
 
-### After migrating to asset-sync
+## After migrating to asset-sync
 
 Expects that you have `dev-tool` among your devDependencies.
 Expects that you have [powershell] installed.
@@ -38,13 +38,13 @@ Expects that you have [powershell] installed.
 | `npx dev-tool test-proxy restore`                | Pulls the recordings from the assets repo that are referenced in your `assets.json`. Typically this will be done automatically when you first run tests in playback if the recordings haven't been downloaded already. But you can run this command in advance if you'd like to download them earlier, for example for offline work. |
 |                                                  |                                                                                                                                                                                                                                                                                                                                      |
 
-### Debug logs from test-proxy tool
+## Debug logs from test-proxy tool
 |script command | What does it do? |
 | :----------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `dev-tool run test:vitest --test-proxy-debug`                   |  Provides helpful test-proxy debug logs that include sanitization modifications for both the central sanitizers and the user-specified ones.                                                                                                                                                                                                                                                             |
 
-### Run a single test instead of the whole test suite
-**The .only way**
+## Run a single test instead of the whole test suite
+### [Method 1] The .only way**
 1. Update the vitest.config.ts as follows to include the test file you're interested in.
 ```ts
 export default mergeConfig(
@@ -70,7 +70,7 @@ Run the test command such as `rushx unit-test:node` to run the test
 
 [powershell]: https://github.com/PowerShell/PowerShell
 
-**--testNamePattern**
+## [Method 2] --testNamePattern**
 ```bash
 npm run integration-test:node -- --testNamePattern "simple"
 ```
