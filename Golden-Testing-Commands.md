@@ -44,6 +44,7 @@ Expects that you have [powershell] installed.
 | `dev-tool run test:vitest --test-proxy-debug`                   |  Provides helpful test-proxy debug logs that include sanitization modifications for both the central sanitizers and the user-specified ones.                                                                                                                                                                                                                                                             |
 
 ### Run a single test instead of the whole test suite
+**The .only way**
 1. Update the vitest.config.ts as follows to include the test file you're interested in.
 ```ts
 export default mergeConfig(
@@ -68,3 +69,9 @@ export default mergeConfig(
 Run the test command such as `rushx unit-test:node` to run the test
 
 [powershell]: https://github.com/PowerShell/PowerShell
+
+**--testNamePattern**
+```bash
+npm run integration-test:node -- --testNamePattern "simple"
+```
+Reference - [Filtering Tests — Introduction to Testing JavaScript with Vitest](https://stevekinney.net/courses/testing/filtering-tests)
