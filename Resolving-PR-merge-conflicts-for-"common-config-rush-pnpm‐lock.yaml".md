@@ -1,7 +1,7 @@
 Here's the recommended process to resolve merge conflicts of `common/config/rush/pnpm-lock.yaml` in your pull request (assuming your upstream remote is named "upstream"):
 
 1. Get the latest changes from the upstream main branch: `git fetch upstream main`
-2. Merge the latest changes from main to local branch: `git merge --no-edit upstream/main`
+2. Merge the latest changes from main to local pull request branch: `git merge --no-edit upstream/main`
 3. Use your favorite IDE, editor, or Git Client to resolve conflicts for files other than `common/config/rush/pnpm-lock.yaml`
 4. Check out the main branch version of pnpm-lock.yaml: `git checkout upstream/main -- common/config/rush/pnpm-lock.yaml`
 5. Refresh dependencies: `rush update`
