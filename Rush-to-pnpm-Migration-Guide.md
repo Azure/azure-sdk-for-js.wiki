@@ -5,8 +5,8 @@ The Azure SDK for JavaScript is migrating from [Rush](https://rushjs.io/) to [pn
 These are the following scenarios covered:
 
 - [Installation](https://github.com/Azure/azure-sdk-for-js/wiki/Rush-to-pnpm-Migration-Guide#installation)
-- Common Commands
-- Using Commands
+- [Common Commands](https://github.com/Azure/azure-sdk-for-js/wiki/Rush-to-pnpm-Migration-Guide#common-commands)
+- [Using Commands](https://github.com/Azure/azure-sdk-for-js/wiki/Rush-to-pnpm-Migration-Guide#using-commands)
 
 ### Installation
 
