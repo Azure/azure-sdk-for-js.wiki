@@ -137,9 +137,9 @@ Inside the `pnpm-workspace.yaml` file, we have several sections:
 
 For the `packages` section, this should include all we plan to build and ship as part of the SDK with both things in `common/tools` as well as the `sdk` folder.  By default, we should not need to edit this section to add any new SDKs to the workspace.  In order to exclude something from being part of the workspace, ensure the `!` syntax is used for example `!sdk/core/should-not-be-added`.
 
-In the `catalog` section, this should be our main packages such as TypeScript, TSLib and other package references used across the entire set of packages.  This should be kept rather small and instead, we should focus on named catalogs for specific focus areas to version things together.
+In the `catalog` section, using the [Catalog Protocol](https://pnpm.io/catalogs#the-catalog-protocol-catalog), we keep our packages such as TypeScript, TSLib and other package references used across the entire set of packages.  This should be kept rather small and instead, we should focus on named catalogs for specific focus areas to version things together.
 
-Named Catalogs are a great feature of pnpm and are often used in our `pnpm-workspace.yaml` file.  This allows us to separate out different versions of libraries such as `@azure-tools/test-recorder` V3 and V4, for example.  We also have sections for OTEL, identity, testing and other focus areas to allow them to be easily versioned.  Note that we have an `internal` catalog, so we can break any circular references, for example, not needing to bring in `@azure/identity` to all packages as a workspace causing it to be built, and instead just as a normal reference. 
+[Named Catalogs](https://pnpm.io/catalogs#named-catalogs) are a great feature of pnpm and are often used in our `pnpm-workspace.yaml` file.  This allows us to separate out different versions of libraries such as `@azure-tools/test-recorder` V3 and V4, for example.  We also have sections for OTEL, identity, testing and other focus areas to allow them to be easily versioned.  Note that we have an `internal` catalog, so we can break any circular references, for example, not needing to bring in `@azure/identity` to all packages as a workspace causing it to be built, and instead just as a normal reference. 
 
 Currently, we have the following named catalogs:
 
