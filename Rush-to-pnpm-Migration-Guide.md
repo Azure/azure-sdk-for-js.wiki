@@ -46,15 +46,11 @@ All common commands from Rush are directly translated to pnpm directly for the f
 - `clean`: Cleans the workspace and project
 - `check-format`: Checks the formatting using Prettier
 - `format`: Formats the project using Prettier
-- `integration-test`: Executes the integration tests for both browser and Node.js
-- `integration-test:browser`: Executes the integration tests for the browser
-- `integration-test:node`: Excutes the integration tests for Node.js
 - `lint`: Checks the linting using ESLint
 - `lint:fix`: Checks the linting using ESLint and fixes the issues if they are fixable
 - `test`: Executes all tests for both unit and integration tests
-- `unit-test`: Executes the unit tests for both the browser and Node.js
-- `unit-test:browser`: Executes the unit tests for the browser
-- `unit-test:node`: Excutes the unit tests for Node.js
+- `test:browser`: Executes the unit tests for the browser
+- `test:node`: Excutes the unit tests for Node.js
 - `update-snippets`: Updates the snippets for documentation and code
 
 ## Using Commands
@@ -204,27 +200,27 @@ Here is an example such as with the `@azure/ai-projects` package:
 
 ```json
   "dependencies": {
-    "@azure-rest/core-client": "workspace:*",
-    "@azure/abort-controller": "workspace:*",
-    "@azure/core-auth": "workspace:*",
-    "@azure/core-rest-pipeline": "workspace:*",
-    "@azure/core-util": "workspace:*",
-    "@azure/logger": "workspace:*",
-    "@azure/core-lro": "workspace:*",
+    "@azure-rest/core-client": "workspace:^",
+    "@azure/abort-controller": "workspace:^",
+    "@azure/core-auth": "workspace:^",
+    "@azure/core-rest-pipeline": "workspace:^",
+    "@azure/core-util": "workspace:^",
+    "@azure/logger": "workspace:^",
+    "@azure/core-lro": "workspace:^",
     "tslib": "catalog:",
-    "@azure/core-paging": "workspace:*",
-    "@azure/core-sse": "workspace:*",
-    "@azure/core-tracing": "workspace:*"
+    "@azure/core-paging": "workspace:^",
+    "@azure/core-sse": "workspace:^",
+    "@azure/core-tracing": "workspace:^"
   },
   "devDependencies": {
-    "@azure/dev-tool": "workspace:*",
-    "@azure/eslint-plugin-azure-sdk": "workspace:*",
+    "@azure/dev-tool": "workspace:^",
+    "@azure/eslint-plugin-azure-sdk": "workspace:^",
     "@azure/identity": "catalog:internal",
     "@azure/opentelemetry-instrumentation-azure-sdk": "catalog:otel",
     "@azure/monitor-opentelemetry-exporter": "catalog:otel",
-    "@azure-tools/test-credential": "workspace:*",
-    "@azure-tools/test-recorder": "workspace:*",
-    "@azure-tools/test-utils-vitest": "workspace:*",
+    "@azure-tools/test-credential": "workspace:^",
+    "@azure-tools/test-recorder": "workspace:^",
+    "@azure-tools/test-utils-vitest": "workspace:^",
     "@opentelemetry/api": "catalog:otel",
     "@opentelemetry/instrumentation": "catalog:otel",
     "@opentelemetry/sdk-trace-node": "catalog:otel",
