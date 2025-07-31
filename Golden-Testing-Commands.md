@@ -75,3 +75,8 @@ Run the test command such as `rushx unit-test:node` to run the test
 npm run integration-test:node -- --testNamePattern "simple"
 ```
 Reference - [Filtering Tests — Introduction to Testing JavaScript with Vitest](https://stevekinney.net/courses/testing/filtering-tests)
+
+## [Method 3] -- test file
+```bash
+rushx test:node -- test/public/metricsClient.spec.ts
+```
