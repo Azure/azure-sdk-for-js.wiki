@@ -192,7 +192,7 @@ The generated client constructor may have different parameter names or types. Co
 #### Dependency Updates
 
 - Replace `@azure/core-client` with `@azure-rest/core-client` in your `package.json`
-- Migrate `@azure/core-lro@2.x` to `@azure-rest/core-lro@3.x` following the [migration guide](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/core/core-lro/docs/MIGRATION.md)
+- Migrate `@azure/core-lro@2.x` to `@azure/core-lro@3.x` following the [migration guide](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/core/core-lro/docs/MIGRATION.md)
 
 #### Changes to paging
 
