@@ -1,12 +1,10 @@
-# This guide will cover migrating high-level clients from OpenAPI to TypeSpec
+This guide helps service teams migrate their JavaScript SDK generation from OpenAPI specifications and AutoRest to TypeSpec. The migration process involves updating how your SDK is generated, but should not result in breaking changes to the public API surface of your SDK.
 
 > We expect to complete this guide by end of August 2025. While this guide is being written, feel free to reach out to Maor Leger for support. 
 
-This guide helps service teams migrate their JavaScript SDK generation from OpenAPI specifications and AutoRest to TypeSpec. The migration process involves updating how your SDK is generated, but should not result in breaking changes to the public API surface of your SDK.
-
 ## Target Audience
 
-This guide is written for service teams who are experts in their service domain but may not be familiar with JavaScript/TypeScript development patterns. If you're coming from a C# background, you'll find many familiar concepts, but with JavaScript-specific tooling and conventions.
+This guide is written for service teams who are migrating a high-level client (i.e. a client library with a hand-authored convenience layer) from OpenAPI to TypeSpec.
 
 ## Overview
 
