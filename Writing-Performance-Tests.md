@@ -31,17 +31,6 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
 
     (Create the `perf-tests` folder if that doesn't exist)
 
-2.  This new perf test project will be managed by the rush infrastructure in the repository, with the package name `@azure-tests/<service-sdk>`. To allow rush to manage the project, add the following entry in `rush.json`
-
-    ```
-        {
-          "packageName": "@azure-tests/perf-<service-sdk>",
-          "projectFolder": "sdk/<service>/perf-tests/<service-sdk>",
-          "versionPolicyName": "test"
-        }
-
-    ```
-
 3.  Tests will live under `sdk/<service>/perf-tests/<service-sdk>/test`
 4.  Add a `package.json` such as [example-perf-package.json](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/storage/perf-tests/storage-file-datalake/package.json) at `sdk/<service>/perf-tests/<service-sdk>` folder.
 
@@ -64,7 +53,7 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
      "private": true,
     ```
 
-5.  Run `rush update` and commit the changes to the `pnpm-lock` file.
+5.  Run `pnpm install` and commit the changes to the `pnpm-lock` file.
 6.  Copy the `tsconfig.json`, `sample.env`(and `.env`) files that are present at the `sdk/<service>/<service-sdk>` to `sdk/<service>/perf-tests/<service-sdk>`.
 
     TSCONFIG
@@ -115,7 +104,7 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
     "private": true,
    ```
 
-   _Note: Track-1 packages will not be managed by `rush`, instead `npm` will be used to manage/run the track-1 tests, you can copy the readme such as the [storage-blob-perf-tests-track-1-readme](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/storage/perf-tests/storage-blob-track-1/README.md) for instructions._
+   _Note: Track-1 packages will not be managed by `pnpm`, instead `npm` will be used to manage/run the track-1 tests, you can copy the readme such as the [storage-blob-perf-tests-track-1-readme](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/storage/perf-tests/storage-blob-track-1/README.md) for instructions._
 
    Make sure to add the "setup" step in package.json.
 
@@ -123,7 +112,7 @@ To add perf tests for the `sdk/<service>/<service-sdk>` package, follow the step
        "setup": "node ../../../../common/tools/perf-tests-track-1-setup.js",
    ```
 
-4. Run `rush update` followed by `npm run setup` to be able to use the perf framework for track-1 perf tests.
+4. Run `pnpm install` followed by `npm run setup` to be able to use the perf framework for track-1 perf tests.
 
    _`npm run setup` installs the dependencies specified in `package.json`_
 
@@ -261,11 +250,9 @@ Refer to [storage-blob-perf-tests-readme](https://github.com/Azure/azure-sdk-for
 Example: Currently `@azure/<service-sdk>` is at 12.4.0 on master and you want to test version 12.2.0
 
 - In the track 2 perf tests project, update dependency `@azure/<service-sdk>` version in `package.json` to `12.2.0`
-- Add a new exception in `common\config\rush\common-versions.json` under `allowedAlternativeVersions`
-  - `"@azure/<service-sdk>": [..., "12.2.0"]`
-- `rush update` (generates a new pnpm-lock file)
+- `pnpm install` (generates a new pnpm-lock file)
 - Navigate to `sdk\storage\perf-tests\<service-sdk>`
-- `rush build -t perf-<service-sdk>`
+- `pnpm build --filter @azure-tests/perf-<service-sdk>...`
 - Run the tests as suggested before, example `npm run perf-test:node -- TestClassName --warmup 2 --duration 7 --iterations 2 --parallel 50`
 
 ## [Using Proxy Tool](#using-proxy-tool)
