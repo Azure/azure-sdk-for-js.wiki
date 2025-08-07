@@ -64,7 +64,7 @@ These settings configure TypeScript to include your sources, tests, and sample p
 }
 ```
 
-We also need to add the new `samples-dev` folder to the `format` commands, so that the sample sources will be formatted and checked for formatting when we execute `rush format` (note the addition of **`\"samples-dev/**/*.ts\"`** to both commands):
+We also need to add the new `samples-dev` folder to the `format` commands, so that the sample sources will be formatted and checked for formatting when we execute `npm run format` (note the addition of **`\"samples-dev/**/*.ts\"`** to both commands):
 
 ```javascript
 {
@@ -204,7 +204,7 @@ There are other non-required JSDoc settings that can be used to control how the 
 
 ```bash
 $ rm -rf samples
-$ rushx build
+$ pnpm -F {.}... build
 $ npx dev-tool samples publish
 ```
 
