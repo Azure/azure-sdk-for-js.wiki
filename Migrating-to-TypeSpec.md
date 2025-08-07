@@ -143,19 +143,19 @@ Delete the following files that are no longer needed:
 2. **Install dependencies:**
 
    ```bash
-   rush update
+   pnpm install
    ```
 
 3. **Build the package:**
 
    ```bash
-   rush build -t .
+   pnpm -F {.}... build
    ```
 
 4. **Run tests:**
 
    ```bash
-   rushx test
+   npm run test
    ```
 
 5. **Validate the API surface:** Use API Extractor to ensure your public API hasn't changed unexpectedly.
@@ -230,7 +230,7 @@ See [mapPagedAsyncIterable](https://github.com/Azure/azure-sdk-for-js/blob/main/
 ### Build Failures
 
 **Problem:** TypeScript compilation errors after migration.
-**Solution:** Run `rush update` to ensure dependencies are installed, then check import statements.
+**Solution:** Run `pnpm install` to ensure dependencies are installed, then check import statements.
 
 ### API Changes
 
