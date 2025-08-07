@@ -6,23 +6,21 @@ If you're looking to migrate your existing package from recorder v1 to v3, refer
 
 If you're looking to be onboarded to the asset-sync workflow to push out the test recordings to `Azure/azure-sdk-assets` repository, refer to [asset-sync-migration](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/test-utils/recorder/ASSET_SYNC_MIGRATION.md).
 
-## `rush` Commands
+## `pnpm` Commands
 
-| script name       | What does it do?                                                                                                |
-| :---------------- | :-------------------------------------------------------------------------------------------------------------- |
-| `rush update`     | Updates dependencies                                                                                            |
-| `rush build -t .` | Expected to be run from inside your package(`sdk/service-name/package-name`). Builds the whole dependency tree. |
-|                   |                                                                                                                 |
+| script name             | What does it do?                                                                                                |
+|:------------------------|:----------------------------------------------------------------------------------------------------------------|
+| `pnpm install`          | Updates dependencies                                                                                            |
+| `pnpm -F {./}... build` | Expected to be run from inside your package(`sdk/service-name/package-name`). Builds the whole dependency tree. |
+|                         |                                                                                                                 |
 
-## `rushx` Commands - to run the tests
+## Commands - to run the tests inside the package directory
 
-| script name                      | command(usually)                                                                                                 |
-| :------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
-| `rushx unit-test:browser`        | `dev-tool run test:browser`                                                                                      |
-| `rushx unit-test:node`           | `dev-tool run test:node-ts-input -- --timeout 1200000 --exclude 'test/**/browser/*.spec.ts' 'test/**/*.spec.ts'` |
-| `rushx integration-test:browser` | `dev-tool run test:browser`                                                                                      |
-| `rushx integration-test:node`    | `dev-tool run test:node-js-input -- --timeout 5000000 'dist-esm/test/**/*.spec.js'`                              |
-|                                  |                                                                                                                  |
+| script name            | command(usually)                     |
+|:-----------------------|:-------------------------------------|
+| `npm run test:browser` | `dev-tool run test:vitest --browser` |
+| `npm run test:node`    | `dev-tool run test:vitest`           |
+|                        |                                      |
 
 ## After migrating to asset-sync
 
@@ -31,7 +29,7 @@ Expects that you have [powershell] installed.
 
 | script command | What does it do?                                                                                                                                                                                                                                                                                                                     |
 | :----------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npx dev-tool test-proxy init`                   | **[Only once per package]** Generates the `assets.json` with an empty tag. After `init`, run test commands such as `rushx test:node` to generate test recordings and `push` them.                                                                                                                                                                                                                                                               |
+| `npx dev-tool test-proxy init`                   | **[Only once per package]** Generates the `assets.json` with an empty tag. After `init`, run test commands such as `npm run test:node` to generate test recordings and `push` them.                                                                                                                                                                                                                                                               |
 | `npx dev-tool test-proxy migrate --initial-push` | **[Only once per package]** To migrate the test recordings to the assets repo for the first time. Also generates `assets.json`                                                                                                                                                                                                           |
 | `npx dev-tool test-proxy push`                   | To push the test recordings to the assets repo.                                                                                                                                                                                                                                                                |
 | `npx dev-tool test-proxy reset`                  | Reverts the local changes to recordings and resets to what is currently checked in to the assets repo. This is a destructive operation.                                                                                                                                                                                              |
@@ -66,7 +64,7 @@ export default mergeConfig(
 ```ts
    it.only("test title...")
 ```
-Run the test command such as `rushx unit-test:node` to run the test
+Run the test command such as `npm run unit-test:node` to run the test
 
 [powershell]: https://github.com/PowerShell/PowerShell
 
@@ -78,5 +76,5 @@ Reference - [Filtering Tests — Introduction to Testing JavaScript with Vitest]
 
 ## [Method 3] -- test file
 ```bash
-rushx test:node -- test/public/metricsClient.spec.ts
+npm run test:node -- test/public/metricsClient.spec.ts
 ```
