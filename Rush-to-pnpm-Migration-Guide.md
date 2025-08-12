@@ -193,7 +193,7 @@ pnpm add <package-name>
 pnpm add <package-name>#semver:~<version> 
 
 # Add a specific version with a ^ version
-rush add <package-name>#semver:^<version> 
+pnpm add <package-name>#semver:^<version> 
 
 # Add to devDependencies
 pnpm add <package-name>@<version> -D
