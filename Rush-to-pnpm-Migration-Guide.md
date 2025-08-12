@@ -132,14 +132,14 @@ npm run build
 | Build a package itself only                     | package directory | `rushx build`                   | `pnpm build` or `npm run build`   |
 
 
-Similarly other mono repo commands (`clean`, `test`, `test:node`, `format`, `lint`, etc.) also work with selections via "--filter" or "-F" option.  It is supported to pass "--filter" or "-F** option multiple times.
+Similarly other mono repo commands (`clean`, `test`, `test:node`, `format`, `lint`, etc.) also work with selections via `--filter` or `-F` option.  It is supported to pass `--filter` or `-F` option multiple times.
 
 **NOTE** The `...` is a specifier, not an ellipsis.
 
-•	To select package’s dependencies and itself:                                        `--filter <package name>...`
-•	To select package itself only:                                                                          `--filter <package name>`
-•	To select package and its dependents:                                                     `--filter ...<package name>`
-•	To select package’s dependencies, itself, and its dependents:    `--filter ...<package name>...`
+- To select package’s dependencies and itself:                                        `--filter <package name>...`
+- To select package itself only:                                                                          `--filter <package name>`
+- To select package and its dependents:                                                     `--filter ...<package name>`
+- To select package’s dependencies, itself, and its dependents:    `--filter ...<package name>...`
 
 For more filtering information please see [Filtering | pnpm](https://pnpm.io/filtering).
 
