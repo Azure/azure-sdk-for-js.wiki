@@ -118,6 +118,31 @@ or good old
 npm run build
 ```
 
+### Package Selection Filters
+
+|                                                 | Working directory | Rush                            | Pnpm                              |
+|-------------------------------------------------|-------------------|---------------------------------|-----------------------------------|
+| Install/update dependencies                     | Anywhere in repo  | `rush install` or `rush update` | `pnpm install`                    |
+| Build all packages                              | Repo root         | `rush build`                    | `pnpm build`                      |
+| Build a package’s dependencies and itself       | Repo root         | `rush build -t <package name>`  | `pnpm build -F <package name>...` |
+| Build a package and its dependents              | Repo root         | `rush build -f <package name>`  | `pnpm build -F ...<package name>` |
+| Build current package’s dependencies and itself | package directory | `rush build -t .`               | `pnpm -F {./}... build`           |
+| Build a package itself only                     | Repo root         | `rush build -o <package name>`  | `pnpm build -F <package name>`    |
+| Build a package itself only                     | Anywhere in repo  | `rush build -o <package name>`  | `pnpm -F <package name> build`    |
+| Build a package itself only                     | package directory | `rushx build`                   | `pnpm build` or `npm run build`   |
+
+
+Similarly other mono repo commands (`clean`, `test`, `test:node`, `format`, `lint`, etc.) also work with selections via "--filter" or "-F" option.  It is supported to pass "--filter" or "-F** option multiple times.
+
+**NOTE** The `...` is a specifier, not an ellipsis.
+
+•	To select package’s dependencies and itself:                                        `--filter <package name>...`
+•	To select package itself only:                                                                          `--filter <package name>`
+•	To select package and its dependents:                                                     `--filter ...<package name>`
+•	To select package’s dependencies, itself, and its dependents:    `--filter ...<package name>...`
+
+For more filtering information please see [Filtering | pnpm](https://pnpm.io/filtering).
+
 ## Workspace Management
 
 Both Rush and pnpm support workspaces, so let's go over the differences.
