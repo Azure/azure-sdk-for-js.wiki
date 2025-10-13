@@ -32,7 +32,7 @@ Before starting the migration, ensure you have:
 Install the TypeSpec client generator CLI globally:
 
 ```bash
-npm install -g @azure-tools/typespec-client-generator-cli@0.14.1
+npm install -g @azure-tools/typespec-client-generator-cli
 ```
 
 For more information on tsp-client, see the [TypeSpec Client Generator CLI documentation](https://aka.ms/azsdk/tsp-client)
@@ -64,10 +64,10 @@ sdk/your-service/your-package/
 │   ├── index.ts
 │   └── restorePollerHelpers.ts (if LRO is used)
 ├── src/                    # Your source code (generated + customizations)
-│   ├── generated/          # ⚠️ Will be removed during migration
 │   ├── index.ts            # Your public exports
 │   ├── yourClient.ts       # Your hand-written client code
-│   └── ...                 # Other hand-written files
+│   ├── api/                # Copied from generated folder by customization (if any are needed)
+|   └── ...
 ├── tsp-location.yaml       # TypeSpec configuration
 └── package.json
 ```
