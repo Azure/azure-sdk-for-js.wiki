@@ -1,12 +1,12 @@
-This document outlines the workflow for customizing Modular (DPG) generated SDKs using the JavaScript customization tool.
+This document outlines the workflow for customizing Modular (DPG) generated SDKs using the JavaScript customization tool. This tool allows you to 
 
 ## When should I use the customization tool?
 
-// TODO: guidance on when to use the JS tool when to use vs. client.tsp and other options
+WIP: guidance on when to use the JS tool when to use vs. client.tsp and other options
 
 ## Folder Structure
 
-The new customization tool assumes you have the following folder structure:
+The customization tool assumes you have the following folder structure:
 
 ```
 my-sdk-package/
