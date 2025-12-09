@@ -1,8 +1,8 @@
 This document outlines the workflow for customizing Modular (DPG) generated SDKs using the JavaScript customization tool. This tool allows you to make alterations to the generated TypeScript code directly. The tool helps you manage the regeneration process, helping you apply your customizations to the new version of the generated code using a 3-way merge.
 
-## When should I use the customization tool?
+## When should I use this tool?
 
-WIP: guidance on when to use the JS tool when to use vs. client.tsp and other options
+The JavaScript customization tool described is intended as an escape hatch for customizations that cannot be implemented in TypeSpec. For information on using TypeSpec client.tsp for customizations, see [the Azure TypeSpec documentation](https://azure.github.io/typespec-azure/docs/howtos/generate-client-libraries/01setup/). If TypeSpec customization does not fulfil your needs, the customization workflow described here allows you to make more complex changes to the generated source code. This workflow should be used only with architect approval.
 
 ## Folder Structure
 
