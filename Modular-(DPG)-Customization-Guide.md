@@ -1,4 +1,4 @@
-This document outlines the workflow for customizing Modular (DPG) generated SDKs using the JavaScript customization tool. This tool allows you to make alterations to the generated TypeScript code directly. The tool helps you manage the regeneration process, helping you apply your customizations to the new version of the generated code using a 3-way merge.
+This document outlines the workflow for customizing Modular (DPG) generated SDKs using the JavaScript customization tool. This tool allows you to make alterations to the generated TypeScript code directly. The tool manages the regeneration process, applying your customizations to the new version of the generated code using a 3-way merge.
 
 ## When should I use this tool?
 
