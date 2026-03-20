@@ -1,4 +1,3 @@
-# [Blog Post](https://devblogs.microsoft.com/azure-sdk/testing-semver-dependency-ranges/)
+# Moved
 
-
-# [Dependency testing tool readme](https://github.com/Azure/azure-sdk-for-js/tree/main/eng/tools/dependency-testing#readme)
+This page has moved and its content is available at: https://github.com/Azure/azure-sdk-for-js/blob/main/eng/tools/dependency-testing/README.md
